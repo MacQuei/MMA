@@ -1,35 +1,41 @@
+
 class Solution {
 public:
     bool isValid(string s) {
-		stack<char> st;
-		bool isBalanced = true;
-		for(char ch : s){
-//			opening brackets
-			if(ch=='(' || ch=='{'||ch=='['){
-				st.push(ch);
-			}
-//			closing bracket
-			else if(ch==')' || ch=='}'||ch==']'){
-				if(st.empty()){
-					isBalanced = false;
-					break;
-				}
-				char top = st.top();
-				if((ch==')' && top=='(')
-				||(ch=='}' && top=='{')
-				||(ch==']' && top=='[')){
-					st.pop();
-				}else{
-					isBalanced = false;
-					break;
-				}
-			}
-		}
-		if(!st.empty()){
-			isBalanced = false;
-		}
-		
-		return isBalanced;
-        
+
+        stack<char> st;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            // Opening brackets
+            if (s[i] == '(' || s[i] == '{' || s[i] == '[') {
+                st.push(s[i]);
+            }
+
+            // Closing brackets
+            else {
+
+                if (st.empty()) {
+                    return false;
+                }
+
+                char top = st.top();
+                st.pop();
+
+                if (s[i] == ')' && top != '(') {
+                    return false;
+                }
+
+                if (s[i] == '}' && top != '{') {
+                    return false;
+                }
+
+                if (s[i] == ']' && top != '[') {
+                    return false;
+                }
+            }
+        }
+
+        return st.empty();
     }
 };
